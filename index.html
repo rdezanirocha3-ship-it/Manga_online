@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mangás Online</title>
+
+    <!-- Caminho para a pasta css -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-book-open-reader"></i>
+            <span>Mangás Online</span>
+        </div>
+        <nav class="nav-menu">
+            <ul style="display: flex; align-items: center; gap: 20px; list-style: none;">
+                <li><a href="#home"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li><a href="#catalogo"><i class="fa-solid fa-book"></i> Catálogo</a></li>
+                <li><a href="#carrinho"><i class="fa-solid fa-cart-shopping"></i> Carrinho <span
+                            class="cart-count">0</span></a></li>
+                <li><a href="#login" class="btn-login">Entrar</a></li>
+
+                <!-- Botão de tema integrado diretamente como item de lista para evitar conflito de cliques -->
+                <li style="display: flex; align-items: center;">
+                    <button id="theme-toggle" aria-label="Alternar Tema"
+                        style="background: none; border: none; font-size: 1.3rem; cursor: pointer; color: inherit; padding: 5px; transition: transform 0.2s;">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="slider-container" id="home">
+            <div class="slider">
+                <!-- Banner 2: Zero Tsukaima -->
+                <div class="slide">
+                    <img src="./img/Zero_Tsukaima.jpg" alt="Zero Tsukaima">
+                    <div class="slide-caption">Lançamento Exclusivo: Romance de Época</div>
+                </div>
+                <!-- Banner 3: Blue Lock -->
+                <div class="slide">
+                    <img src="./img/Blue_Lock.jpg" alt="Blue Lock">
+                    <div class="slide-caption">O melhor do Mangá de Esportes</div>
+                </div>
+                <!-- Banner 4: The Animation -->
+                <div class="slide">
+                    <img src="./img/TheAnimation.jpg" alt="The Animation">
+                    <div class="slide-caption">Novos Capítulos e Novidades</div>
+                </div>
+            </div>
+
+            <button class="prev-btn" aria-label="Anterior">&#10094;</button>
+            <button class="next-btn" aria-label="Próximo">&#10095;</button>
+
+            <div class="dots-container">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+        </section>
+
+        <!-- Seção do Catálogo -->
+        <section class="catalog-section" id="catalogo">
+            <h2 class="section-title">Mangás em Destaque</h2>
+            <div class="cards-grid">
+
+                <!-- Card 1: Blue Lock -->
+                <div class="manga-card" data-id="1" data-title="Blue Lock - Vol. 01" data-price="29.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Blue_Lock.jpg" alt="Blue Lock">
+                        <span class="badge badge-hot">Popular</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Blue Lock - Vol. 01</h3>
+                        <p class="author">Muneyuki Kaneshiro</p>
+                        <div class="price-container">
+                            <span class="old-price">R$ 34,90</span>
+                            <span class="price">R$ 29,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 2: One Piece -->
+                <div class="manga-card" data-id="2" data-title="One Piece - Vol. 101" data-price="32.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/One_peace.jpg" alt="One Piece">
+                        <span class="badge badge-new">Novo</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>One Piece - Vol. 101</h3>
+                        <p class="author">Eiichiro Oda</p>
+                        <div class="price-container">
+                            <span class="price">R$ 32,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Demon Slayer -->
+                <div class="manga-card" data-id="3" data-title="Demon Slayer - Vol. 23" data-price="24.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Demon_slayer.jpg" alt="Demon Slayer">
+                    </div>
+                    <div class="card-info">
+                        <h3>Demon Slayer - Vol. 23</h3>
+                        <p class="author">Koyoharu Gotouge</p>
+                        <div class="price-container">
+                            <span class="old-price">R$ 29,90</span>
+                            <span class="price">R$ 24,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Jujutsu Kaisen -->
+                <div class="manga-card" data-id="4" data-title="Jujutsu Kaisen - Vol. 18" data-price="28.80">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Jujutsu_kaisen.jpg" alt="Jujutsu Kaisen">
+                        <span class="badge badge-discount">-15%</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Jujutsu Kaisen - Vol. 18</h3>
+                        <p class="author">Gege Akutami</p>
+                        <div class="price-container">
+                            <span class="old-price">R$ 33,90</span>
+                            <span class="price">R$ 28,80</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 5: My Hero Academia -->
+                <div class="manga-card" data-id="5" data-title="My Hero Academia - Vol. 30" data-price="31.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Myhero_academia.jpg" alt="My Hero Academia">
+                    </div>
+                    <div class="card-info">
+                        <h3>My Hero Academia - Vol. 30</h3>
+                        <p class="author">Kohei Horikoshi</p>
+                        <div class="price-container">
+                            <span class="price">R$ 31,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 6: Ataque dos Titãs -->
+                <div class="manga-card" data-id="6" data-title="Ataque dos Titãs - Vol. 34" data-price="39.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Ataque_Dos_Titãs.jpg" alt="Ataque dos Titãs">
+                        <span class="badge badge-new">Último</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Ataque dos Titãs - Vol. 34</h3>
+                        <p class="author">Hajime Isayama</p>
+                        <div class="price-container">
+                            <span class="price">R$ 39,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 7: Chainsaw Man -->
+                <div class="manga-card" data-id="7" data-title="Chainsaw Man - Vol. 01" data-price="29.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Chainsaw_Man.jpg" alt="Chainsaw Man">
+                        <span class="badge badge-hot">Sucesso</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Chainsaw Man - Vol. 01</h3>
+                        <p class="author">Tatsuki Fujimoto</p>
+                        <div class="price-container">
+                            <span class="old-price">R$ 34,90</span>
+                            <span class="price">R$ 29,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 8: Spy x Family -->
+                <div class="manga-card" data-id="8" data-title="Spy x Family - Vol. 01" data-price="32.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Spy_Family.jpg" alt="Spy x Family">
+                    </div>
+                    <div class="card-info">
+                        <h3>Spy x Family - Vol. 01</h3>
+                        <p class="author">Tatsuya Endo</p>
+                        <div class="price-container">
+                            <span class="price">R$ 32,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 9: Death Note -->
+                <div class="manga-card" data-id="9" data-title="Death Note - Vol. 01" data-price="42.40">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Death_Note.jpg" alt="Death Note">
+                        <span class="badge badge-discount">Clássico</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Death Note - Vol. 01 (Black Edition)</h3>
+                        <p class="author">Tsugumi Ohba</p>
+                        <div class="price-container">
+                            <span class="old-price">R$ 49,90</span>
+                            <span class="price">R$ 42,40</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 10: Tokyo Ghoul -->
+                <div class="manga-card" data-id="10" data-title="Tokyo Ghoul - Vol. 01" data-price="29.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Tokyo_Ghoul.jpg" alt="Tokyo Ghoul">
+                    </div>
+                    <div class="card-info">
+                        <h3>Tokyo Ghoul - Vol. 01</h3>
+                        <p class="author">Sui Ishida</p>
+                        <div class="price-container">
+                            <span class="price">R$ 29,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 11: Hunter x Hunter -->
+                <div class="manga-card" data-id="11" data-title="Hunter x Hunter - Vol. 01" data-price="32.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Hunter_x_Hunter.jpg" alt="Hunter x Hunter">
+                        <span class="badge badge-hot">Recomendado</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Hunter x Hunter - Vol. 01</h3>
+                        <p class="author">Yoshihiro Togashi</p>
+                        <div class="price-container">
+                            <span class="price">R$ 32,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 12: Haikyu!! -->
+                <div class="manga-card" data-id="12" data-title="Haikyu!! - Vol. 01" data-price="34.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Haikyu.jpg" alt="Haikyu!!">
+                    </div>
+                    <div class="card-info">
+                        <h3>Haikyu!! - Vol. 01</h3>
+                        <p class="author">Haruichi Furudate</p>
+                        <div class="price-container">
+                            <span class="price">R$ 34,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 13: Berserk -->
+                <div class="manga-card" data-id="13" data-title="Berserk - Vol. 01" data-price="44.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Berserk.jpg" alt="Berserk">
+                        <span class="badge badge-hot">Premium</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Berserk - Vol. 01</h3>
+                        <p class="author">Kentaro Miura</p>
+                        <div class="price-container">
+                            <span class="old-price">R$ 49,90</span>
+                            <span class="price">R$ 44,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 14: Solo Leveling -->
+                <div class="manga-card" data-id="14" data-title="Solo Leveling - Vol. 01" data-price="49.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Solo_Leveling.jpg" alt="Solo Leveling">
+                        <span class="badge badge-new">Sucesso</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Solo Leveling - Vol. 01</h3>
+                        <p class="author">Chugong</p>
+                        <div class="price-container">
+                            <span class="price">R$ 49,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 15: Bleach -->
+                <div class="manga-card" data-id="15" data-title="Bleach - Vol. 01" data-price="29.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Bleach.jpg" alt="Bleach">
+                    </div>
+                    <div class="card-info">
+                        <h3>Bleach - Vol. 01</h3>
+                        <p class="author">Tite Kubo</p>
+                        <div class="price-container">
+                            <span class="price">R$ 29,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 16: Dragon Ball Super -->
+                <div class="manga-card" data-id="16" data-title="Dragon Ball Super - Vol. 01" data-price="28.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Dragon_Ball_Super.jpg" alt="Dragon Ball Super">
+                    </div>
+                    <div class="card-info">
+                        <h3>Dragon Ball Super - Vol. 01</h3>
+                        <p class="author">Akira Toriyama</p>
+                        <div class="price-container">
+                            <span class="price">R$ 28,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 17: One-Punch Man -->
+                <div class="manga-card" data-id="17" data-title="One-Punch Man - Vol. 01" data-price="27.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/One_Punch_Man.jpg" alt="One-Punch Man">
+                        <span class="badge badge-discount">-10%</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>One-Punch Man - Vol. 01</h3>
+                        <p class="author">ONE / Yusuke Murata</p>
+                        <div class="price-container">
+                            <span class="old-price">R$ 30,90</span>
+                            <span class="price">R$ 27,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 18: Black Clover -->
+                <div class="manga-card" data-id="18" data-title="Black Clover - Vol. 01" data-price="31.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Black_Clover.jpg" alt="Black Clover">
+                    </div>
+                    <div class="card-info">
+                        <h3>Black Clover - Vol. 01</h3>
+                        <p class="author">Yuki Tabata</p>
+                        <div class="price-container">
+                            <span class="price">R$ 31,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 19: Vinland Saga -->
+                <div class="manga-card" data-id="19" data-title="Vinland Saga - Vol. 01" data-price="39.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Vinland_Saga.jpg" alt="Vinland Saga">
+                    </div>
+                    <div class="card-info">
+                        <h3>Vinland Saga - Vol. 01</h3>
+                        <p class="author">Makoto Yukimura</p>
+                        <div class="price-container">
+                            <span class="price">R$ 39,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 20: Fullmetal Alchemist -->
+                <div class="manga-card" data-id="20" data-title="Fullmetal Alchemist - Vol. 01" data-price="35.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Fullmetal_Alchemist.jpg" alt="Fullmetal Alchemist">
+                        <span class="badge badge-hot">Clássico</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Fullmetal Alchemist - Vol. 01</h3>
+                        <p class="author">Hiromu Arakawa</p>
+                        <div class="price-container">
+                            <span class="price">R$ 35,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Card 21: Monster -->
+                <div class="manga-card" data-id="21" data-title="Monster - Vol. 01" data-price="54.90">
+                    <div class="card-img-wrapper">
+                        <img src="./img/Monster.jpg" alt="Monster">
+                        <span class="badge badge-new">Especial</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Monster - Vol. 01</h3>
+                        <p class="author">Naoki Urasawa</p>
+                        <div class="price-container">
+                            <span class="price">R$ 54,90</span>
+                        </div>
+                        <button class="btn-buy">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Card 22: Naruto -->
+        <div class="manga-card" data-id="22" data-title="Naruto - Vol. 01" data-price="29.90">
+            <div class="card-img-wrapper">
+                <img src="./img/Naruto.jpg" alt="Naruto">
+                <span class="badge badge-hot">Clássico</span>
+            </div>
+            <div class="card-info">
+                <h3>Naruto - Vol. 01</h3>
+                <p class="author">Masashi Kishimoto</p>
+                <div class="price-container">
+                    <span class="old-price">R$ 34,90</span>
+                    <span class="price">R$ 29,90</span>
+                </div>
+                <button class="btn-buy">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+
+        <!-- Seção do Carrinho de Compras Real -->
+        <section class="cart-section" id="carrinho" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 30px;">Seu Carrinho</h2>
+            <div class="cart-container" id="cart-box"
+                style="background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); color: #333; transition: background-color 0.3s, color 0.3s;">
+
+                <!-- Lista de itens dinâmicos do JS -->
+                <div id="cart-items-list">
+                    <p style="text-align: center; color: #777;">Seu carrinho está vazio.</p>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+                <!-- Resumo financeiro -->
+                <div class="cart-summary"
+                    style="display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; font-weight: bold;">
+                    <span>Total:</span>
+                    <span id="cart-total-value">R$ 0,00</span>
+                </div>
+
+                <!-- Botão de Finalizar no Whatsapp -->
+                <div style="text-align: right; margin-top: 20px;">
+                    <button id="btn-checkout"
+                        style="background-color: #28a745; color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                        Finalizar Compra via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>Mangás Online</h3>
+                <p>O maior acervo de mangás nacionais e importados na ponta dos seus dedos.</p>
+            </div>
+
+            <div class="footer-social">
+                <h4>Siga-nos</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com" target="_blank" class="social-btn facebook" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-btn instagram" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" class="social-btn tiktok" aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mangás Online. Todos os direitos reservados Rodney Dezani Rocha.
+                Desenvolvido para amantes de cultura pop oriental.</p>
+        </div>
+    </footer>
+
+    <!-- PAINEL DE LEITURA DE TELA (ACESSIBILIDADE FLUTUANTE) -->
+    <div id="tts-control-panel"
+        style="position: fixed; bottom: 105px; right: 30px; background: var(--bg-card, #fff); border: 1px solid var(--border-color, #ccc); padding: 15px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 999; display: flex; flex-direction: column; gap: 10px; width: 220px; transition: background-color 0.3s, color 0.3s;">
+        <h4
+            style="margin: 0; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; color: var(--text-primary, #333);">
+            <i class="fa-solid fa-volume-high"></i> Ouvir a Página
+        </h4>
+
+        <div style="display: flex; flex-direction: column; gap: 5px;">
+            <label for="tts-voice-gender" style="font-size: 0.75rem; color: var(--text-secondary, #666);">Escolha a
+                voz:</label>
+            <select id="tts-voice-gender"
+                style="padding: 6px; border-radius: 4px; border: 1px solid var(--border-color, #ccc); font-size: 0.85rem; background: var(--bg-card, #fff); color: var(--text-primary, #333); outline: none; cursor: pointer;">
+                <option value="female">Feminina</option>
+                <option value="male">Masculina</option>
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 5px;">
+            <button id="btn-tts-play"
+                style="flex: 1; background: var(--color-primary, #e74c3c); color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                <i class="fa-solid fa-play"></i> Ler
+            </button>
+            <button id="btn-tts-stop"
+                style="background: #7f8c8d; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem;"
+                disabled>
+                <i class="fa-solid fa-stop"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Botão do WhatsApp -->
+    <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20mangás."
+        class="whatsapp-btn" target="_blank" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Vlibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <!-- Caminho para o arquivo javascript -->
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
